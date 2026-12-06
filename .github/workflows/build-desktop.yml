@@ -141,5 +141,5 @@ jobs:
 
             Android has no public APK yet; use the upstream early-access form.
           generate_release_notes: true
-          prerelease: true
+          prerelease: false
           files: dist/*
