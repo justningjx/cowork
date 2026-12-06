@@ -1,0 +1,39 @@
+name: Publish Android APK
+
+# Attaches an APK already built by a previous run to the current release.
+# Useful when the build succeeded but the upload step failed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The Build Android APK run that produced Cowork-Android.apk
+        required: true
+        default: "47675324387"
+      tag:
+        description: Release tag to attach the APK to
+        required: true
+        default: "v0.1.0-manual-1"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from previous run
+        uses: actions/download-artifact@v4
+        with:
+          name: Cowork-Android.apk
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: .
+
+      - name: Attach APK to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ inputs.tag }}" Cowork-Android.apk \
+            --repo "$GITHUB_REPOSITORY" --clobber
