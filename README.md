@@ -6,7 +6,7 @@
 [官网](https://justningjx.github.io/cowork/) ·
 [Windows](https://github.com/justningjx/cowork/releases/latest) ·
 [macOS](https://github.com/justningjx/cowork/releases/latest) ·
-[Android 抢先体验](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=android&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access)
+[Android](https://github.com/justningjx/cowork/releases/latest)
 
 ## 这是什么
 
@@ -26,7 +26,7 @@
 | Windows x64 | `Cowork-Windows-x64.exe` | 未签名 |
 | macOS Apple Silicon | `Cowork-macOS-arm64.dmg` | ad-hoc 签名，未公证 |
 | macOS Intel | `Cowork-macOS-x64.dmg` | ad-hoc 签名，未公证 |
-| Android | 暂无公开 APK | 走官方抢先体验表单 |
+| Android | `Cowork-Android.apk` | debug 签名，完整原生客户端 |
 
 未签名构建会在 Windows 触发 SmartScreen 提示，macOS 需要在系统设置里手动允许。需要官方签名版本请使用 [上游 Releases](https://github.com/CopilotKit/OpenBot/releases/latest)。
 
@@ -39,7 +39,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-也可以在工作流页面手动触发 `Build desktop installers`。构建产物会作为同一个 Release 的附件上传。
+也可以在工作流页面手动触发 `Build desktop installers` 和 `Build Android APK`。构建产物会作为同一个 Release 的附件上传。
+
+Android 构建直接使用上游 `mobile/` 的 Expo 源码，生成本地原生工程后用 Gradle 打 debug APK，不依赖 Expo EAS 或私有 keystore。
 
 ## 快速开始
 

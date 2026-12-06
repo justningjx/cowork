@@ -7,8 +7,9 @@
 | Windows x64 | `windows-latest` | `nsis` | `Cowork-Windows-x64.exe` |
 | macOS arm64 | `macos-15` | `dmg` | `Cowork-macOS-arm64.dmg` |
 | macOS x64 | `macos-15-intel` | `dmg` | `Cowork-macOS-x64.dmg` |
+| Android | `ubuntu-latest` | Expo prebuild + Gradle `assembleDebug` | `Cowork-Android.apk` |
 
-Android 端目前没有公开构建产物。上游 `mobile/` 使用 Expo EAS 与私有 keystore 构建，本仓库不持有签名材料，官网只提供官方抢先体验入口。
+Android 产物来自上游 `mobile/` 的完整 Expo/React Native 客户端，不是网页壳。包含会话、Bot 管理、审批、规则、记忆、Routines 等界面。默认服务器为 `https://api.open.bot`，可在 App 内添加自托管服务器。
 
 ## 构建流程
 
@@ -22,6 +23,14 @@ Android 端目前没有公开构建产物。上游 `mobile/` 使用 Expo EAS 与
 6. 在 `desktop/` 执行 `bun run tauri build --config src-tauri/tauri.build-version.conf.json -- --locked`；
 7. 把安装包上传为 artifact，并附加到同一个 Release。
 
+`.github/workflows/build-android.yml` 在同样的触发条件下构建 Android：
+
+1. 安装 Node 22 与 JDK 17；
+2. 在 `mobile/` 执行 `npm ci`；
+3. `npx expo prebuild --platform android --clean` 生成本地原生工程（不依赖 EAS）；
+4. `./gradlew assembleDebug` 产出 `app-debug.apk`；
+5. 重命名为 `Cowork-Android.apk` 并上传到同一个 Release。
+
 构建未设置 `OPENBOT_BUNDLED_CLI`、`OPENBOT_ONEPASSWORD_HELPER` 与 `OPENBOT_PINNED_DEPLOYMENT`，因此不会打包 CLI、1Password helper，也不会把某个部署清单编译进二进制。这是有意选择：不需要 Docker、Go 与私有签名材料，构建链更容易在 fork 上跑通。代价是安装包内的本地部署跟随最新公开部署，而不是固定到某个 commit。
 
 ## 签名状态
@@ -32,6 +41,7 @@ Android 端目前没有公开构建产物。上游 `mobile/` 使用 Expo EAS 与
   ```bash
   sudo xattr -rd com.apple.quarantine /Applications/OpenBot.app
   ```
+- Android：debug keystore 签名。安装时系统可能提示「未知来源」，需手动允许。它不能上架 Google Play，也不使用 Play 上传密钥。
 
 需要正式签名与公证请配置 Apple Developer 证书、Windows Authenticode 证书并修改工作流；或直接使用上游签名安装包。
 

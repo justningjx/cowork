@@ -230,7 +230,7 @@
   <div class="wrap" id="download">
     <div class="sec-head">
       <h2>下载安装包</h2>
-      <p>Windows 与 macOS 由本仓库 CI 从上游源码构建，未经代码签名；Android 目前仅提供抢先体验申请，暂无公开 APK。</p>
+      <p>三端均由本仓库 CI 从上游源码构建。Windows 与 macOS 未签名；Android 为 debug 签名的完整 OpenBot 客户端 APK。</p>
     </div>
     <div class="grid" id="download-grid"></div>
     <noscript>
@@ -269,7 +269,7 @@
 
   <div class="wrap" id="faq">
     <div class="sec-head"><h2>常见问题</h2><p>关于下载与授权，先把话说清楚。</p></div>
-    <details><summary>Android 为什么没有安装包？</summary><p>上游 OpenBot 的 Android 端仍处在抢先体验阶段，仓库里只有 Expo 源码与内部构建流程，没有公开 APK/AAB 下载。本站在拿到正式产物前不会提供假链接，请通过官方抢先体验表单申请。</p></details>
+    <details><summary>Android APK 是什么？</summary><p>这是从上游 OpenBot Mobile 的 Expo 源码直接构建的完整原生客户端，包含会话、Bot 管理、审批、规则、记忆、Routines 等界面，不是网页壳。构建产物为 debug 签名 APK，安装时请允许未知来源。默认连接 OpenBot Cloud，也可以在 App 内添加自托管服务器地址。</p></details>
     <details><summary>这些安装包是谁签名的？</summary><p>没有。Windows 安装包与 macOS DMG 由本仓库 GitHub Actions 从上游源码构建，未使用代码签名证书。Windows 会显示 SmartScreen 警告，macOS 需要在「系统设置 → 隐私与安全性」中手动允许，或执行 <code>sudo xattr -rd com.apple.quarantine /Applications/OpenBot.app</code>。如需官方签名版本，请前往 CopilotKit/OpenBot 的 Releases。</p></details>
     <details><summary>许可证怎么算？</summary><p>OpenBot 应用模板为 MIT 许可；CopilotKit Intelligence 单独授权。个人本地使用可通过桌面安装流程获得免费本地许可证，生产或 Kubernetes 部署需要对应许可证。</p></details>
     <details><summary>如何同步到最新版本？</summary><p>站点从 <code>downloads.json</code> 读取版本与链接。把该文件里的版本号与 URL 更新到新 Release，刷新页面即可生效。</p></details>
@@ -310,9 +310,11 @@
         url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-x64.dmg"
       },
       {
-        os: "Android", arch: "移动端 · 抢先体验", icon: "android", status: "wait",
-        size: "暂无公开包",
-        url: "https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=android&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access"
+        os: "Android", arch: "完整原生客户端 · debug 签名", icon: "android", status: "ready",
+        size: "以 Release 为准",
+        tag: "debug 签名",
+        note: "完整 OpenBot Mobile 客户端；安装需允许未知来源，默认连接 OpenBot Cloud，可在 App 内添加自托管服务器。",
+        url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Android.apk"
       }
     ]
   };
@@ -324,10 +326,12 @@
     grid.innerHTML = (data.items || []).map(item => {
       const ready = item.status === 'ready';
       const label = ready ? '立即下载 ↓' : '申请抢先体验 ↗';
-      const tag = ready ? '未签名' : '即将开放';
-      const note = ready
-        ? '<p class="note">CI 构建，未签名：Windows 会有 SmartScreen 提示，macOS 需手动允许打开。</p>'
-        : '<p class="note">上游尚无公开 APK，本站不提供未验证安装包。</p>';
+      const tag = item.tag || (ready ? '未签名' : '即将开放');
+      const note = item.note
+        ? '<p class="note">' + item.note + '</p>'
+        : ready
+          ? '<p class="note">CI 构建，未签名：Windows 会有 SmartScreen 提示，macOS 需手动允许打开。</p>'
+          : '<p class="note">暂无可用安装包。</p>';
       return '<article class="card' + (ready ? '' : ' disabled') + '">' +
         '<div class="card-top"><div class="os-icon">' + (ICONS[item.icon] || '') + '</div>' +
         '<div><h3>' + item.os + '</h3><div class="sub">' + item.arch + '</div></div>' +

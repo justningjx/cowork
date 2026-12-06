@@ -36,13 +36,15 @@
     },
     {
       "os": "Android",
-      "arch": "移动端 · 抢先体验",
+      "arch": "完整原生客户端 · debug 签名",
       "icon": "android",
-      "status": "wait",
-      "size": "暂无公开包",
+      "status": "ready",
+      "size": "以 Release 为准",
       "platform": "android",
-      "asset": null,
-      "url": "https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=android&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access"
+      "asset": "Cowork-Android.apk",
+      "tag": "debug 签名",
+      "note": "完整 OpenBot Mobile 客户端；安装需允许未知来源，默认连接 OpenBot Cloud，可在 App 内添加自托管服务器。",
+      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Android.apk"
     }
   ]
 }
