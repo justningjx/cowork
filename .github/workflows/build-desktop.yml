@@ -1,0 +1,145 @@
+name: Build desktop installers
+
+# Builds the upstream Tauri shell on Windows and macOS from this fork, then attaches the
+# installers to a GitHub Release. These are unsigned community builds, not CopilotKit's
+# signed and notarized installers.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: windows-latest
+            bundle: nsis
+            asset: Cowork-Windows-x64.exe
+          - platform: macos-arm64
+            runner: macos-15
+            bundle: dmg
+            asset: Cowork-macOS-arm64.dmg
+          - platform: macos-x64
+            runner: macos-15-intel
+            bundle: dmg
+            asset: Cowork-macOS-x64.dmg
+
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+          no-cache: ${{ runner.os == 'Windows' }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: bun install --frozen-lockfile
+
+      - name: Prepare build version
+        working-directory: desktop
+        shell: bash
+        run: bun scripts/desktop-version.ts internal
+
+      - name: Prefetch Tauri bundling tools
+        if: matrix.platform == 'windows'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: desktop/scripts/prefetch-tauri-tools.sh windows
+
+      - name: Build installer
+        working-directory: desktop
+        shell: bash
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ startsWith(matrix.platform, 'macos') && '-' || '' }}
+        run: bun run tauri build --config src-tauri/tauri.build-version.conf.json -- --locked
+
+      - name: Rename installer
+        id: installer
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          ASSET: ${{ matrix.asset }}
+        run: |
+          case "$PLATFORM" in
+            windows) pattern="desktop/src-tauri/target/release/bundle/nsis/*.exe" ;;
+            *) pattern="desktop/src-tauri/target/release/bundle/dmg/*.dmg" ;;
+          esac
+          files=( $pattern )
+          if [ "${#files[@]}" -lt 1 ]; then
+            echo "::error::No installer matched $pattern"
+            exit 1
+          fi
+          cp "${files[0]}" "$ASSET"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Decide release tag
+        id: tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "name=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=v0.1.0-manual-$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: Cowork ${{ steps.tag.outputs.name }}
+          body: |
+            Unsigned community builds of OpenBot, built from this fork by GitHub Actions.
+
+            - Windows: SmartScreen warning is expected.
+            - macOS: ad-hoc signed, not notarized. Allow the app in System Settings if Gatekeeper blocks it.
+
+            Android has no public APK yet; use the upstream early-access form.
+          generate_release_notes: true
+          prerelease: true
+          files: dist/*

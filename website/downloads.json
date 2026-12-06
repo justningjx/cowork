@@ -1,0 +1,48 @@
+{
+  "version": "v0.1.0",
+  "published": "",
+  "source": "https://github.com/justningjx/cowork/releases",
+  "signed": false,
+  "items": [
+    {
+      "os": "Windows",
+      "arch": "x64 · NSIS 安装程序",
+      "icon": "windows",
+      "status": "ready",
+      "size": "以 Release 为准",
+      "platform": "win32-x64",
+      "asset": "Cowork-Windows-x64.exe",
+      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Windows-x64.exe"
+    },
+    {
+      "os": "macOS",
+      "arch": "Apple Silicon (arm64)",
+      "icon": "mac",
+      "status": "ready",
+      "size": "以 Release 为准",
+      "platform": "darwin-aarch64",
+      "asset": "Cowork-macOS-arm64.dmg",
+      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-arm64.dmg"
+    },
+    {
+      "os": "macOS",
+      "arch": "Intel (x86_64)",
+      "icon": "mac",
+      "status": "ready",
+      "size": "以 Release 为准",
+      "platform": "darwin-x86_64",
+      "asset": "Cowork-macOS-x64.dmg",
+      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-x64.dmg"
+    },
+    {
+      "os": "Android",
+      "arch": "移动端 · 抢先体验",
+      "icon": "android",
+      "status": "wait",
+      "size": "暂无公开包",
+      "platform": "android",
+      "asset": null,
+      "url": "https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=android&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access"
+    }
+  ]
+}
