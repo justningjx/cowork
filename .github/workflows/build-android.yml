@@ -92,7 +92,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${{ steps.tag.outputs.name }}"
-          if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --title "Cowork $tag" --generate-notes --latest
+          repo="$GITHUB_REPOSITORY"
+          if ! gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$repo" --title "Cowork $tag" --generate-notes --latest
           fi
-          gh release upload "$tag" Cowork-Android.apk --clobber
+          gh release upload "$tag" Cowork-Android.apk --repo "$repo" --clobber
