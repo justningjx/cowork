@@ -29,15 +29,15 @@ jobs:
           - platform: windows
             runner: windows-latest
             bundle: nsis
-            asset: Cowork-Windows-x64.exe
+            asset: Sowork-Windows-x64.exe
           - platform: macos-arm64
             runner: macos-15
             bundle: dmg
-            asset: Cowork-macOS-arm64.dmg
+            asset: Sowork-macOS-arm64.dmg
           - platform: macos-x64
             runner: macos-15-intel
             bundle: dmg
-            asset: Cowork-macOS-x64.dmg
+            asset: Sowork-macOS-x64.dmg
 
     steps:
       - name: Checkout with full history
@@ -132,9 +132,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.name }}
-          name: Cowork ${{ steps.tag.outputs.name }}
+          name: Sowork ${{ steps.tag.outputs.name }}
           body: |
-            Unsigned community builds of OpenBot, built from this fork by GitHub Actions.
+            Unsigned community builds of Sowork, built from this fork by GitHub Actions.
 
             - Windows: SmartScreen warning is expected.
             - macOS: ad-hoc signed, not notarized. Allow the app in System Settings if Gatekeeper blocks it.

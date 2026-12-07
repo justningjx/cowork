@@ -4,10 +4,10 @@
 
 | 平台 | runner | Tauri bundle | Release 文件名 |
 |---|---|---|---|
-| Windows x64 | `windows-latest` | `nsis` | `Cowork-Windows-x64.exe` |
-| macOS arm64 | `macos-15` | `dmg` | `Cowork-macOS-arm64.dmg` |
-| macOS x64 | `macos-15-intel` | `dmg` | `Cowork-macOS-x64.dmg` |
-| Android | `ubuntu-latest` | Expo prebuild + Gradle `assembleDebug` | `Cowork-Android.apk` |
+| Windows x64 | `windows-latest` | `nsis` | `Sowork-Windows-x64.exe` |
+| macOS arm64 | `macos-15` | `dmg` | `Sowork-macOS-arm64.dmg` |
+| macOS x64 | `macos-15-intel` | `dmg` | `Sowork-macOS-x64.dmg` |
+| Android | `ubuntu-latest` | Expo prebuild + Gradle `assembleDebug` | `Sowork-Android.apk` |
 
 Android 产物来自上游 `mobile/` 的完整 Expo/React Native 客户端，不是网页壳。包含会话、Bot 管理、审批、规则、记忆、Routines 等界面。默认服务器为 `https://api.open.bot`，可在 App 内添加自托管服务器。
 
@@ -29,7 +29,7 @@ Android 产物来自上游 `mobile/` 的完整 Expo/React Native 客户端，不
 2. 在 `mobile/` 执行 `npm ci`；
 3. `npx expo prebuild --platform android --clean` 生成本地原生工程（不依赖 EAS）；
 4. `./gradlew assembleDebug` 产出 `app-debug.apk`；
-5. 重命名为 `Cowork-Android.apk` 并上传到同一个 Release。
+5. 重命名为 `Sowork-Android.apk` 并上传到同一个 Release。
 
 构建未设置 `OPENBOT_BUNDLED_CLI`、`OPENBOT_ONEPASSWORD_HELPER` 与 `OPENBOT_PINNED_DEPLOYMENT`，因此不会打包 CLI、1Password helper，也不会把某个部署清单编译进二进制。这是有意选择：不需要 Docker、Go 与私有签名材料，构建链更容易在 fork 上跑通。代价是安装包内的本地部署跟随最新公开部署，而不是固定到某个 commit。
 
@@ -53,4 +53,4 @@ Android 产物来自上游 `mobile/` 的完整 Expo/React Native 客户端，不
 
 ## 许可证提醒
 
-OpenBot 应用模板为 MIT；CopilotKit Intelligence 单独授权。分发未签名社区构建时，请在官网与 README 中保留来源与许可证说明。
+Sowork 应用模板为 MIT；CopilotKit Intelligence 单独授权。分发未签名社区构建时，请在官网与 README 中保留来源与许可证说明。

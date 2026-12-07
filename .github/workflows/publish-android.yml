@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: The Build Android APK run that produced Cowork-Android.apk
+        description: The Build Android APK run that produced Sowork-Android.apk
         required: true
         default: "47675324387"
       tag:
@@ -26,7 +26,7 @@ jobs:
       - name: Download APK from previous run
         uses: actions/download-artifact@v4
         with:
-          name: Cowork-Android.apk
+          name: Sowork-Android.apk
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: .
@@ -35,5 +35,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${{ inputs.tag }}" Cowork-Android.apk \
+          gh release upload "${{ inputs.tag }}" Sowork-Android.apk \
             --repo "$GITHUB_REPOSITORY" --clobber

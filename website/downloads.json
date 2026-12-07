@@ -1,7 +1,7 @@
 {
   "version": "v0.1.0",
   "published": "",
-  "source": "https://github.com/justningjx/cowork/releases",
+  "source": "https://github.com/justningjx/sowork/releases",
   "signed": false,
   "items": [
     {
@@ -11,8 +11,8 @@
       "status": "ready",
       "size": "以 Release 为准",
       "platform": "win32-x64",
-      "asset": "Cowork-Windows-x64.exe",
-      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Windows-x64.exe"
+      "asset": "Sowork-Windows-x64.exe",
+      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Windows-x64.exe"
     },
     {
       "os": "macOS",
@@ -21,8 +21,8 @@
       "status": "ready",
       "size": "以 Release 为准",
       "platform": "darwin-aarch64",
-      "asset": "Cowork-macOS-arm64.dmg",
-      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-arm64.dmg"
+      "asset": "Sowork-macOS-arm64.dmg",
+      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-arm64.dmg"
     },
     {
       "os": "macOS",
@@ -31,8 +31,8 @@
       "status": "ready",
       "size": "以 Release 为准",
       "platform": "darwin-x86_64",
-      "asset": "Cowork-macOS-x64.dmg",
-      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-x64.dmg"
+      "asset": "Sowork-macOS-x64.dmg",
+      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-x64.dmg"
     },
     {
       "os": "Android",
@@ -41,10 +41,10 @@
       "status": "ready",
       "size": "以 Release 为准",
       "platform": "android",
-      "asset": "Cowork-Android.apk",
+      "asset": "Sowork-Android.apk",
       "tag": "debug 签名",
-      "note": "完整 OpenBot Mobile 客户端；安装需允许未知来源，默认连接 OpenBot Cloud，可在 App 内添加自托管服务器。",
-      "url": "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Android.apk"
+      "note": "完整 Sowork Mobile 客户端；安装需允许未知来源，默认连接 Sowork Cloud，可在 App 内添加自托管服务器。",
+      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Android.apk"
     }
   ]
 }

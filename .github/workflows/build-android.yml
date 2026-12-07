@@ -1,6 +1,6 @@
 name: Build Android APK
 
-# Builds the complete OpenBot Mobile client from the upstream Expo source in this fork.
+# Builds the complete Sowork Mobile client from the upstream Expo source in this fork.
 # The result is a debug-signed APK: installable without a store, but not a production
 # release and not signed with a Play upload key.
 
@@ -56,13 +56,13 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Rename APK
-        run: cp mobile/android/app/build/outputs/apk/debug/app-debug.apk Cowork-Android.apk
+        run: cp mobile/android/app/build/outputs/apk/debug/app-debug.apk Sowork-Android.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Cowork-Android.apk
-          path: Cowork-Android.apk
+          name: Sowork-Android.apk
+          path: Sowork-Android.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -74,7 +74,7 @@ jobs:
       - name: Download APK
         uses: actions/download-artifact@v4
         with:
-          name: Cowork-Android.apk
+          name: Sowork-Android.apk
           path: .
 
       - name: Decide release tag
@@ -94,6 +94,6 @@ jobs:
           tag="${{ steps.tag.outputs.name }}"
           repo="$GITHUB_REPOSITORY"
           if ! gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
-            gh release create "$tag" --repo "$repo" --title "Cowork $tag" --generate-notes --latest
+            gh release create "$tag" --repo "$repo" --title "Sowork $tag" --generate-notes --latest
           fi
-          gh release upload "$tag" Cowork-Android.apk --repo "$repo" --clobber
+          gh release upload "$tag" Sowork-Android.apk --repo "$repo" --clobber

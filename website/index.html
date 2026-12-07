@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OpenBot 开放版 · 下载中心</title>
+<title>Sowork · 下载中心</title>
 <meta name="description" content="基于 CopilotKit/OpenBot 的开放发行版官网。下载 Windows 与 macOS 桌面安装包，了解 AI 同事工作空间。" />
 <style>
   :root {
@@ -203,7 +203,7 @@
         <circle cx="22" cy="19.5" r="2" fill="#fff"/>
         <defs><linearGradient id="g" x1="2" y1="2" x2="30" y2="30"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#47d4ff"/></linearGradient></defs>
       </svg>
-      <span>OpenBot 开放版</span>
+      <span>Sowork</span>
     </a>
     <nav class="nav-links">
       <a href="#download">下载</a>
@@ -230,7 +230,7 @@
   <div class="wrap" id="download">
     <div class="sec-head">
       <h2>下载安装包</h2>
-      <p>三端均由本仓库 CI 从上游源码构建。Windows 与 macOS 未签名；Android 为 debug 签名的完整 OpenBot 客户端 APK。</p>
+      <p>三端均由本仓库 CI 从上游源码构建。Windows 与 macOS 未签名；Android 为 debug 签名的完整 Sowork 客户端 APK。</p>
     </div>
     <div class="grid" id="download-grid"></div>
     <noscript>
@@ -243,7 +243,7 @@
 
   <div class="wrap" id="features">
     <div class="sec-head">
-      <h2>为什么是 OpenBot</h2>
+      <h2>为什么是 Sowork</h2>
       <p>不是又一个聊天窗口，而是一套可治理的 AI 同事运行平台。</p>
     </div>
     <div class="features">
@@ -269,16 +269,16 @@
 
   <div class="wrap" id="faq">
     <div class="sec-head"><h2>常见问题</h2><p>关于下载与授权，先把话说清楚。</p></div>
-    <details><summary>Android APK 是什么？</summary><p>这是从上游 OpenBot Mobile 的 Expo 源码直接构建的完整原生客户端，包含会话、Bot 管理、审批、规则、记忆、Routines 等界面，不是网页壳。构建产物为 debug 签名 APK，安装时请允许未知来源。默认连接 OpenBot Cloud，也可以在 App 内添加自托管服务器地址。</p></details>
+    <details><summary>Android APK 是什么？</summary><p>这是从上游 Sowork Mobile 的 Expo 源码直接构建的完整原生客户端，包含会话、Bot 管理、审批、规则、记忆、Routines 等界面，不是网页壳。构建产物为 debug 签名 APK，安装时请允许未知来源。默认连接 Sowork Cloud，也可以在 App 内添加自托管服务器地址。</p></details>
     <details><summary>这些安装包是谁签名的？</summary><p>没有。Windows 安装包与 macOS DMG 由本仓库 GitHub Actions 从上游源码构建，未使用代码签名证书。Windows 会显示 SmartScreen 警告，macOS 需要在「系统设置 → 隐私与安全性」中手动允许，或执行 <code>sudo xattr -rd com.apple.quarantine /Applications/OpenBot.app</code>。如需官方签名版本，请前往 CopilotKit/OpenBot 的 Releases。</p></details>
-    <details><summary>许可证怎么算？</summary><p>OpenBot 应用模板为 MIT 许可；CopilotKit Intelligence 单独授权。个人本地使用可通过桌面安装流程获得免费本地许可证，生产或 Kubernetes 部署需要对应许可证。</p></details>
+    <details><summary>许可证怎么算？</summary><p>Sowork 应用模板为 MIT 许可；CopilotKit Intelligence 单独授权。个人本地使用可通过桌面安装流程获得免费本地许可证，生产或 Kubernetes 部署需要对应许可证。</p></details>
     <details><summary>如何同步到最新版本？</summary><p>站点从 <code>downloads.json</code> 读取版本与链接。把该文件里的版本号与 URL 更新到新 Release，刷新页面即可生效。</p></details>
   </div>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>OpenBot 开放版 · 非官方发行站点，基于 CopilotKit/OpenBot（MIT）构建</span>
+    <span>Sowork · 非官方发行站点，基于 CopilotKit/OpenBot（MIT）构建</span>
     <span><a href="https://github.com/CopilotKit/OpenBot/releases/latest">官方 Releases ↗</a> · <a href="https://github.com/CopilotKit/OpenBot/blob/main/LICENSE">License ↗</a></span>
   </div>
 </footer>
@@ -297,24 +297,24 @@
       {
         os: "Windows", arch: "x64 · NSIS 安装程序", icon: "windows", status: "ready",
         size: "以 Release 为准",
-        url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Windows-x64.exe"
+        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Windows-x64.exe"
       },
       {
         os: "macOS", arch: "Apple Silicon (arm64)", icon: "mac", status: "ready",
         size: "以 Release 为准",
-        url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-arm64.dmg"
+        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-arm64.dmg"
       },
       {
         os: "macOS", arch: "Intel (x86_64)", icon: "mac", status: "ready",
         size: "以 Release 为准",
-        url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-macOS-x64.dmg"
+        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-x64.dmg"
       },
       {
         os: "Android", arch: "完整原生客户端 · debug 签名", icon: "android", status: "ready",
         size: "以 Release 为准",
         tag: "debug 签名",
-        note: "完整 OpenBot Mobile 客户端；安装需允许未知来源，默认连接 OpenBot Cloud，可在 App 内添加自托管服务器。",
-        url: "https://github.com/justningjx/cowork/releases/latest/download/Cowork-Android.apk"
+        note: "完整 Sowork Mobile 客户端；安装需允许未知来源，默认连接 Sowork Cloud，可在 App 内添加自托管服务器。",
+        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Android.apk"
       }
     ]
   };
