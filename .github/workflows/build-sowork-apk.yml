@@ -36,8 +36,7 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest ships with Android SDK + platform preinstalled; no setup action needed.
 
       - name: Install dependencies
         working-directory: sowork-app
@@ -57,6 +56,9 @@ jobs:
 
       - name: Assemble debug APK
         working-directory: sowork-app/android
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
 
       - name: Rename APK
