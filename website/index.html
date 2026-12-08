@@ -219,18 +219,18 @@
   <div class="wrap hero">
     <span class="pill"><span class="dot"></span> 基于 CopilotKit/OpenBot · MIT 开源</span>
     <h1>把 <span class="grad">AI 同事</span><br />装进你的电脑</h1>
-    <p>自托管的 AI 工作空间：自选模型、接入自己的 Agent、掌握全部数据与基础设施。<br />桌面版自带前端与容器化后端，下载即用。</p>
+    <p>全新 <b>Sowork 自包含版</b>：会话、Bot、技能、记忆、定时任务、规则与审计全部在设备本机运行，<br />不连接任何外部服务器——装上一个 APK 就是完整工作台。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#download">获取桌面版 ↓</a>
+      <a class="btn btn-primary" href="#download">获取自包含版 ↓</a>
       <a class="btn btn-ghost" href="#quickstart">查看快速开始</a>
     </div>
-    <div class="version">当前构建版本 <b id="hero-version">v0.1.0</b> · CI 自建未签名安装包</div>
+    <div class="version">当前构建版本 <b id="hero-version">v0.3.0-selfcontained</b> · 完全本地，数据不出设备</div>
   </div>
 
   <div class="wrap" id="download">
     <div class="sec-head">
       <h2>下载安装包</h2>
-      <p>三端均由本仓库 CI 从上游源码构建。Windows 与 macOS 未签名；Android 为 debug 签名的完整 Sowork 客户端 APK。</p>
+      <p>首推 <b>Sowork-Local.apk</b>：完全自包含，无需任何外部服务器，适合鸿蒙电脑等可安装 APK 的设备。其余为基于上游源码的构建版本。</p>
     </div>
     <div class="grid" id="download-grid"></div>
     <noscript>
@@ -269,7 +269,8 @@
 
   <div class="wrap" id="faq">
     <div class="sec-head"><h2>常见问题</h2><p>关于下载与授权，先把话说清楚。</p></div>
-    <details><summary>Android APK 是什么？</summary><p>这是从上游 Sowork Mobile 的 Expo 源码直接构建的完整原生客户端，包含会话、Bot 管理、审批、规则、记忆、Routines 等界面，不是网页壳。构建产物为 debug 签名 APK，安装时请允许未知来源。默认连接 Sowork Cloud，也可以在 App 内添加自托管服务器地址。</p></details>
+    <details><summary>Sowork-Local.apk（自包含版）是什么？</summary><p>这是一个把整套应用装进单个 APK 的版本：会话、Bot 管理、技能、记忆、定时任务、规则引擎与审计日志全部在设备本机运行，数据只保存在你的设备上，不上传、不连接任何外部服务器或桌面版。安装后只需在「设置」里填写你自己的模型 API Key（OpenAI 或任意兼容接口）即可使用——这是它唯一的网络请求。特别适合鸿蒙电脑等能安装 APK 的设备。debug 签名，安装时请允许未知来源。</p></details>
+    <details><summary>自包含版和另一份 Android APK 有什么区别？</summary><p><b>Sowork-Local.apk</b> 是本仓库自研的完全本地版，不需要任何服务端；<b>Sowork-Android.apk</b> 是从上游完整原生源码构建、需要连接 OpenBot 兼容工作区服务端的客户端。如果你想要"装一个就能用、不连别的"，选前者。</p></details>
     <details><summary>这些安装包是谁签名的？</summary><p>没有。Windows 安装包与 macOS DMG 由本仓库 GitHub Actions 从上游源码构建，未使用代码签名证书。Windows 会显示 SmartScreen 警告，macOS 需要在「系统设置 → 隐私与安全性」中手动允许，或执行 <code>sudo xattr -rd com.apple.quarantine /Applications/OpenBot.app</code>。如需官方签名版本，请前往 CopilotKit/OpenBot 的 Releases。</p></details>
     <details><summary>许可证怎么算？</summary><p>Sowork 应用模板为 MIT 许可；CopilotKit Intelligence 单独授权。个人本地使用可通过桌面安装流程获得免费本地许可证，生产或 Kubernetes 部署需要对应许可证。</p></details>
     <details><summary>如何同步到最新版本？</summary><p>站点从 <code>downloads.json</code> 读取版本与链接。把该文件里的版本号与 URL 更新到新 Release，刷新页面即可生效。</p></details>
@@ -291,30 +292,35 @@
   };
 
   const DEFAULT_DATA = {
-    version: "v0.1.0",
-    published: "",
+    version: "v0.3.0-selfcontained",
+    published: "2026-12-08",
     items: [
       {
+        os: "Android", arch: "自包含本地版 · 无需外部服务器", icon: "android", status: "ready",
+        size: "约 4 MB", tag: "完全本地",
+        note: "会话、Bot、技能、记忆、定时任务、规则与审计全部在设备本机运行，不连接任何外部服务器。安装后在设置里填自己的模型 API Key 即可使用。",
+        url: "https://github.com/justningjx/sowork/releases/download/v0.3.0-selfcontained/Sowork-Local.apk"
+      },
+      {
+        os: "Android", arch: "上游原生客户端 · debug 签名", icon: "android", status: "ready",
+        size: "约 349 MB", tag: "连接工作区",
+        note: "从上游完整原生源码构建，需连接 OpenBot 兼容工作区服务端（可自托管）。",
+        url: "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-Android.apk"
+      },
+      {
         os: "Windows", arch: "x64 · NSIS 安装程序", icon: "windows", status: "ready",
-        size: "以 Release 为准",
-        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Windows-x64.exe"
+        size: "约 7 MB",
+        url: "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-Windows-x64.exe"
       },
       {
         os: "macOS", arch: "Apple Silicon (arm64)", icon: "mac", status: "ready",
-        size: "以 Release 为准",
-        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-arm64.dmg"
+        size: "约 13 MB",
+        url: "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-macOS-arm64.dmg"
       },
       {
         os: "macOS", arch: "Intel (x86_64)", icon: "mac", status: "ready",
-        size: "以 Release 为准",
-        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-x64.dmg"
-      },
-      {
-        os: "Android", arch: "完整原生客户端 · debug 签名", icon: "android", status: "ready",
-        size: "以 Release 为准",
-        tag: "debug 签名",
-        note: "完整 Sowork Mobile 客户端；安装需允许未知来源，默认连接 Sowork Cloud，可在 App 内添加自托管服务器。",
-        url: "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Android.apk"
+        size: "约 14 MB",
+        url: "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-macOS-x64.dmg"
       }
     ]
   };

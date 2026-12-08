@@ -1,50 +1,62 @@
 {
-  "version": "v0.2.0-sowork",
-  "published": "2026-12-07",
+  "version": "v0.3.0-selfcontained",
+  "published": "2026-12-08",
   "source": "https://github.com/justningjx/sowork/releases",
   "signed": false,
   "items": [
+    {
+      "os": "Android",
+      "arch": "自包含本地版 · 无需外部服务器",
+      "icon": "android",
+      "status": "ready",
+      "size": "约 4 MB",
+      "platform": "android-local",
+      "asset": "Sowork-Local.apk",
+      "tag": "完全本地",
+      "note": "Sowork 自包含版：会话、Bot、技能、记忆、定时任务、规则与审计全部在设备本机运行，不连接任何外部服务器。安装后只需在设置里填你自己的模型 API Key 即可使用。适合鸿蒙电脑等可安装 APK 的设备。",
+      "url": "https://github.com/justningjx/sowork/releases/download/v0.3.0-selfcontained/Sowork-Local.apk"
+    },
+    {
+      "os": "Android",
+      "arch": "上游原生客户端 · debug 签名",
+      "icon": "android",
+      "status": "ready",
+      "size": "约 349 MB",
+      "platform": "android",
+      "asset": "Sowork-Android.apk",
+      "tag": "连接工作区",
+      "note": "从上游完整原生源码构建，包含会话、Bot、审批等界面；需连接 OpenBot 兼容工作区服务端（可自托管）。",
+      "url": "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-Android.apk"
+    },
     {
       "os": "Windows",
       "arch": "x64 · NSIS 安装程序",
       "icon": "windows",
       "status": "ready",
-      "size": "以 Release 为准",
+      "size": "约 7 MB",
       "platform": "win32-x64",
       "asset": "Sowork-Windows-x64.exe",
-      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Windows-x64.exe"
+      "url": "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-Windows-x64.exe"
     },
     {
       "os": "macOS",
       "arch": "Apple Silicon (arm64)",
       "icon": "mac",
       "status": "ready",
-      "size": "以 Release 为准",
+      "size": "约 13 MB",
       "platform": "darwin-aarch64",
       "asset": "Sowork-macOS-arm64.dmg",
-      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-arm64.dmg"
+      "url": "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-macOS-arm64.dmg"
     },
     {
       "os": "macOS",
       "arch": "Intel (x86_64)",
       "icon": "mac",
       "status": "ready",
-      "size": "以 Release 为准",
+      "size": "约 14 MB",
       "platform": "darwin-x86_64",
       "asset": "Sowork-macOS-x64.dmg",
-      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-macOS-x64.dmg"
-    },
-    {
-      "os": "Android",
-      "arch": "完整原生客户端 · debug 签名",
-      "icon": "android",
-      "status": "ready",
-      "size": "以 Release 为准",
-      "platform": "android",
-      "asset": "Sowork-Android.apk",
-      "tag": "debug 签名",
-      "note": "完整 Sowork Mobile 客户端；安装需允许未知来源，默认连接 Sowork Cloud，可在 App 内添加自托管服务器。",
-      "url": "https://github.com/justningjx/sowork/releases/latest/download/Sowork-Android.apk"
+      "url": "https://github.com/justningjx/sowork/releases/download/v0.2.0-sowork/Sowork-macOS-x64.dmg"
     }
   ]
 }
